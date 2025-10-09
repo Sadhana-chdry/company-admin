@@ -15,6 +15,7 @@ import CompanyCallLog from "../Pages/Companies/CompanyCallLog";
 import CallDetails from "../Pages/Companies/CallDetails";
 import Analytics from "../Pages/Reports/Analytics";
 import SystemSettings from "../Pages/Settings/SystemSettings";
+import Call_Details from "../Pages/calls/Calls_details";
 
 // Components
 import Navbar from "../components/Navbar";
@@ -52,6 +53,10 @@ function AppRoutes() {
             <Route path="companies/add-edit-contact" element={<AddEditContact />} />
             <Route path="companies/call-log" element={<CompanyCallLog />} />
             <Route path="companies/call-details" element={<CallDetails />} />
+
+            {/* call_details */}
+            <Route path="pages/list_calls" element={<Call_Details/>}/>
+            <Route path="pages/list_callsByFilter" element={<call_filter/>}/>
 
             {/* Reports */}
             <Route path="reports/analytics" element={<Analytics />} />
