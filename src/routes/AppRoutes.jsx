@@ -16,7 +16,11 @@ import CallDetails from "../Pages/Companies/CallDetails";
 import Analytics from "../Pages/Reports/Analytics";
 import SystemSettings from "../Pages/Settings/SystemSettings";
 import Call_Details from "../Pages/calls/Calls_details";
-
+import Leads_details from "../Pages/leads/Lead_Details"; 
+import Phones_details from "../Pages/phones/Phone_details";
+import Teams_details from "../Pages/teams/Teams_details";
+import Team_Members from "../Pages/teams_members/Team_members";
+import Webhook_Logs from "../Pages/webhooks/Webhook_logs"
 // Components
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
@@ -57,6 +61,22 @@ function AppRoutes() {
             {/* call_details */}
             <Route path="pages/list_calls" element={<Call_Details/>}/>
             <Route path="pages/list_callsByFilter" element={<call_filter/>}/>
+
+            {/* lead_details */}
+            <Route path="pages/leads_details" element={<Leads_details/>}/>
+
+            {/* Phones_Details */}
+            <Route path="pages/phone_details" element ={<Phones_details/>}/>
+
+            {/* Teams_details */}
+            <Route path="pages/teams_details" element ={<Teams_details/>}/>
+
+            {/* Teams_members */}
+
+            <Route path="pages/team_members" element ={<Team_Members/>}/>
+
+            {/* webhook_logs */}
+            <Route path="pages/webhook_logs" element ={<Webhook_Logs/>}/>
 
             {/* Reports */}
             <Route path="reports/analytics" element={<Analytics />} />

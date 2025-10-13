@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AppBar,
   Toolbar,
@@ -8,6 +8,9 @@ import {
   IconButton,
   Tooltip,
   Button,
+  Dialog,
+  DialogTitle,
+  DialogContent
 } from "@mui/material";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import MessageIcon from "@mui/icons-material/Message";
@@ -15,6 +18,7 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LogoutIcon from "@mui/icons-material/Logout";
 import logo from "../assets/digidial_logo.jpg";
 import { useNavigate } from "react-router-dom";
+import KYCForm from "../Pages/kyc/Kyc_details";
 
 export const NAVBAR_HEIGHT = 48;
 
@@ -26,7 +30,15 @@ const Navbar = () => {
     navigate("/login");
   };
 
+  const[openkyc, setOpenKyc] = useState(false);
+
+  const handleOpenKyc = () => setOpenKyc(true);
+  const handleCloseKyc = () => setOpenKyc(false);
+
+  // const[]
+
   return (
+    <>
     <AppBar
       position="fixed"
       sx={{
@@ -63,6 +75,16 @@ const Navbar = () => {
               <AccountCircleIcon />
             </IconButton>
           </Tooltip> */}
+
+          <Button 
+          variant="contained"
+          color="primary"
+          onClick={() => setOpenKyc(true)}
+          sx={{ml:"1" , width:"120px", height:"34px", color:"white"}}
+          >
+           KYC Form
+          </Button>
+
           <Button
             variant="contained"
             color="secondary"
@@ -75,7 +97,19 @@ const Navbar = () => {
         </Stack>
       </Toolbar>
     </AppBar>
+    {/* KYC Form Modal */}
+      <Dialog open={openkyc} onClose={handleCloseKyc} fullWidth maxWidth="md">
+        <DialogTitle sx={{fontWeight:"bold", pt:2}}>KYC Form</DialogTitle>
+        <DialogContent>
+          <KYCForm />
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 
 export default Navbar;
+
+
+
+

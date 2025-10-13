@@ -1,4 +1,5 @@
 // import React, { useState } from "react";
+// import { useNavigate } from "react-router-dom";
 // import {
 //   Box,
 //   Typography,
@@ -9,31 +10,39 @@
 //   Stack,
 //   CircularProgress,
 // } from "@mui/material";
-// import axios from "axios";
 // import logo from "../assets/digidial_logo.jpg";
 
 // const Login = () => {
+//   const navigate = useNavigate();
 //   const [email, setEmail] = useState("");
 //   const [password, setPassword] = useState("");
 //   const [loading, setLoading] = useState(false);
 //   const [error, setError] = useState("");
 
 //   const handleLogin = async () => {
+//     setError("");
 //     if (!email || !password) {
 //       setError("Please enter both email and password.");
 //       return;
 //     }
-//     setError("");
+
 //     setLoading(true);
-
 //     try {
-//       await new Promise((resolve) => setTimeout(resolve, 2000));
+//       // Simulate API delay
+//       await new Promise((resolve) => setTimeout(resolve, 1000));
 
-//       if (email === "admin@gmail.com" && password === "admin123") {
-//         console.log("Login successful");
+//       // Check credentials
+//       if (email.trim() === "admin@gmail.com" && password === "admin123"){
+//         // Save token
+//         localStorage.setItem("authToken", "my_secure_token");
+
+//         // Redirect to dashboard
+//         navigate("/", { replace: true });
+//       } else {
+//         setError("Invalid credentials"); // show error if wrong
 //       }
 //     } catch (err) {
-//       setError("Invalid credentials");
+//       setError("Something went wrong. Please try again.");
 //     } finally {
 //       setLoading(false);
 //     }
@@ -47,13 +56,13 @@
 //         justifyContent: "center",
 //         alignItems: "center",
 //         background: "#f5f5f5",
-//         px: 2, // padding for small screens
+//         px: 2,
 //       }}
 //     >
 //       <Paper
 //         elevation={5}
 //         sx={{
-//           width: { xs: "100%", sm: "400px" }, // full width on mobile, fixed on larger
+//           width: { xs: "100%", sm: "400px" },
 //           p: 4,
 //           borderRadius: 3,
 //           borderTop: "4px solid #1976d2",
@@ -61,7 +70,6 @@
 //         }}
 //       >
 //         <Stack spacing={2} alignItems="center">
-//           {/* Logo and Name */}
 //           <Stack direction="row" spacing={0.5} alignItems="center">
 //             <Box
 //               component="img"
@@ -74,12 +82,10 @@
 //             </Typography>
 //           </Stack>
 
-//           {/* Heading */}
 //           <Typography variant="h5" fontWeight="bold">
 //             Admin Login
 //           </Typography>
 
-//           {/* Inputs */}
 //           <TextField
 //             fullWidth
 //             label="Company Admin Email/Username"
@@ -87,10 +93,9 @@
 //             size="small"
 //             value={email}
 //             onChange={(e) => setEmail(e.target.value)}
-//             sx={{
-//               "& .MuiOutlinedInput-root": { borderRadius: "10px" },
-//             }}
+//             sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px" } }}
 //           />
+
 //           <TextField
 //             fullWidth
 //             label="Password"
@@ -99,26 +104,21 @@
 //             size="small"
 //             value={password}
 //             onChange={(e) => setPassword(e.target.value)}
-//             sx={{
-//               "& .MuiOutlinedInput-root": { borderRadius: "10px" },
-//             }}
+//             sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px" } }}
 //           />
 
-//           {/* Error */}
 //           {error && (
 //             <Typography variant="body2" color="error">
 //               {error}
 //             </Typography>
 //           )}
 
-//           {/* Forgot Password */}
 //           <Box width="100%" textAlign="left">
 //             <Link href="#" underline="none" variant="body2" color="gray">
 //               Forgot Password?
 //             </Link>
 //           </Box>
 
-//           {/* Login Button */}
 //           <Button
 //             variant="contained"
 //             color="primary"
@@ -126,20 +126,11 @@
 //             size="small"
 //             onClick={handleLogin}
 //             disabled={loading}
-//             sx={{
-//               mt: 1,
-//               borderRadius: "60px",
-//               py: 1,
-//             }}
+//             sx={{ mt: 1, borderRadius: "60px", py: 1 }}
 //           >
-//             {loading ? (
-//               <CircularProgress size={20} color="inherit" />
-//             ) : (
-//               "Login"
-//             )}
+//             {loading ? <CircularProgress size={20} color="inherit" /> : "Login"}
 //           </Button>
 
-//           {/* Footer */}
 //           <Stack direction="row" spacing={0.5} alignItems="center" mt={2}>
 //             <Box
 //               component="img"
@@ -163,6 +154,7 @@
 // export default Login;
 
 
+//check
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -175,8 +167,12 @@ import {
   Paper,
   Stack,
   CircularProgress,
+  Alert,
 } from "@mui/material";
+import axios from "axios";
 import logo from "../assets/digidial_logo.jpg";
+
+const BASE_URL = "https://digidial-admin.onrender.com";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -194,21 +190,29 @@ const Login = () => {
 
     setLoading(true);
     try {
-      // Simulate API delay
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const response = await axios.post(
+        `${BASE_URL}/api/admin/auth/login`,
+        { email, password },
+        { headers: { "Content-Type": "application/json" } }
+      );
 
-      // Check credentials
-      if (email.trim() === "admin@gmail.com" && password === "admin123"){
-        // Save token
-        localStorage.setItem("authToken", "my_secure_token");
-
-        // Redirect to dashboard
-        navigate("/", { replace: true });
+      // Assuming API returns a token in response.data.token
+      const token = response.data?.token;
+      
+      if (token) {
+        console.log("sahil",token);
+        localStorage.setItem("authToken", token); // Save token
+        navigate("/", { replace: true }); // Redirect to dashboard
       } else {
-        setError("Invalid credentials"); // show error if wrong
+        setError("Login failed: Invalid response from server.");
       }
     } catch (err) {
-      setError("Something went wrong. Please try again.");
+      console.error(err);
+      if (err.response?.data?.message) {
+        setError(err.response.data.message);
+      } else {
+        setError("Login failed: Please check credentials or try again later.");
+      }
     } finally {
       setLoading(false);
     }
@@ -273,11 +277,7 @@ const Login = () => {
             sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px" } }}
           />
 
-          {error && (
-            <Typography variant="body2" color="error">
-              {error}
-            </Typography>
-          )}
+          {error && <Alert severity="error">{error}</Alert>}
 
           <Box width="100%" textAlign="left">
             <Link href="#" underline="none" variant="body2" color="gray">
@@ -306,9 +306,7 @@ const Login = () => {
             />
             <Typography variant="caption" fontWeight="bold">
               Powered by{" "}
-              <span style={{ color: "#1976d2", fontWeight: "bold" }}>
-                Bitmax
-              </span>
+              <span style={{ color: "#1976d2", fontWeight: "bold" }}>Bitmax</span>
             </Typography>
           </Stack>
         </Stack>
